@@ -1,12 +1,14 @@
 pipeline {
     agent any
-    triggers { pollSCM('H/5 * * * *') }
+    environment {
+        PYTHON = 'C:\Users\manoj\AppData\Local\Programs\Python\Python310\python.exe'
+    }
     stages {
         stage('Test') {
-            steps { bat 'py -m unittest -v' }
+            steps { bat '"%PYTHON%" -m unittest -v' }
         }
         stage('Health report') {
-            steps { bat 'py health.py 90 > report.txt' }
+            steps { bat '"%PYTHON%" health.py 90 > report.txt' }
         }
     }
     post {
