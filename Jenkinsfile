@@ -3,10 +3,10 @@ pipeline {
     triggers { pollSCM('H/5 * * * *') }
     stages {
         stage('Test') {
-            steps { bat 'python -m unittest -v' }
+            steps { bat 'py -m unittest -v' }
         }
         stage('Health report') {
-            steps { bat 'python health.py 90 > report.txt' }
+            steps { bat 'py health.py 90 > report.txt' }
         }
     }
     post {
