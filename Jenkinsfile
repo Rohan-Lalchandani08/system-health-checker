@@ -8,7 +8,7 @@ pipeline {
             steps { bat '"%PYTHON%" -m unittest -v' }
         }
         stage('Health report') {
-            steps { bat '"%PYTHON%" health.py > report.txt' }
+            steps { bat '"%PYTHON%" health.py 95> report.txt' }
         }
     }
     post {
